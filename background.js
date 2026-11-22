@@ -6,7 +6,6 @@ chrome.tabs.onUpdated.addListener((tabId, changeInfo, tab) => {
 
         const urls = data.urls || [];
 
-        // Avoid duplicates if you want
         if (!urls.includes(tab.url)) {
             urls.push(tab.url);
             chrome.storage.local.set({ urls });
